@@ -53,6 +53,10 @@ function AppContent() {
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/verify-reset-code" element={<VerifyResetCode />} />
         <Route path="/reset-password" element={<ResetPassword />} />
+        <Route path="/wardrobe" element={<Navigate to="/login" replace />} />
+        <Route path="/calendar" element={<Navigate to="/login" replace />} />
+        <Route path="/history" element={<Navigate to="/login" replace />} />
+        <Route path="/profile" element={<Navigate to="/login" replace />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     );

@@ -76,6 +76,16 @@ test.describe("pełny przepływ autoryzacji", () => {
       }),
     ).toBeVisible();
 
+    for (const protectedPath of [
+      "/wardrobe",
+      "/calendar",
+      "/history",
+      "/profile",
+    ]) {
+      await page.goto(protectedPath);
+      await expect(page).toHaveURL("/login");
+    }
+
     await page.goto("/login");
 
     await page.getByPlaceholder("twoj@email.com").fill(email);
