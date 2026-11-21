@@ -8,14 +8,23 @@ const Register = () => {
   const { register } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const suggestedStyle = location.state?.suggestedStyle || "Minimalizm";
+  const quizResult = location.state?.quizResult;
+  const suggestedStyles =
+    Array.isArray(quizResult?.styleTags) && quizResult.styleTags.length > 0
+      ? quizResult.styleTags
+      : [location.state?.suggestedStyle || "Minimalizm"];
+  const suggestedColors =
+    Array.isArray(quizResult?.favoriteColors) &&
+    quizResult.favoriteColors.length > 0
+      ? quizResult.favoriteColors
+      : ["#3D2B1F", "#E8DDD0"];
 
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     password: "",
-    styleTags: [suggestedStyle],
-    favoriteColors: ["#3D2B1F", "#E8DDD0"],
+    styleTags: suggestedStyles,
+    favoriteColors: suggestedColors,
   });
 
   const [errors, setErrors] = useState({});
@@ -45,6 +54,14 @@ const Register = () => {
 
   return (
     <div className="auth-container">
+      <header className="auth-nav">
+        <h1 className="logo font-playfair italic">
+          <Link to="/" className="auth-logo" aria-label="Fitte — strona główna">
+            Fitte
+          </Link>
+        </h1>
+      </header>
+
       <div className="auth-box register-wide">
         <h2 className="title-serif italic">Dołącz do Fitte</h2>
         <p className="auth-subtitle">Twoja szafa AI czeka na Ciebie</p>

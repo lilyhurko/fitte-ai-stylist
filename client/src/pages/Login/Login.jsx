@@ -21,6 +21,14 @@ const Login = () => {
 
   return (
     <div className="auth-container">
+      <header className="auth-nav">
+        <h1 className="logo font-playfair italic">
+          <Link to="/" className="auth-logo" aria-label="Fitte — strona główna">
+            Fitte
+          </Link>
+        </h1>
+      </header>
+
       <div className="auth-box">
         <h2 className="title-serif italic">Witaj ponownie</h2>
         <p className="auth-subtitle">Zaloguj się, aby zarządzać swoją szafą</p>

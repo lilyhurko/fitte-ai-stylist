@@ -1,9 +1,19 @@
 .auth-container {
+  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
   height: 100vh;
   background-color: var(--bg-main);
+}
+
+.auth-nav {
+  position: absolute;
+  top: 0;
+  left: 80px;
+  display: flex;
+  align-items: center;
+  height: 100px;
 }
 
 .auth-box {
@@ -15,6 +25,27 @@
   max-width: 400px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.02);
   text-align: center;
+}
+
+.auth-logo {
+  color: inherit;
+  text-decoration: none;
+}
+
+.auth-logo:hover {
+  color: var(--color-fitte-terracotta);
+}
+
+.auth-logo:focus-visible {
+  outline: 2px solid var(--accent, #c9825a);
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+
+@media (max-width: 600px) {
+  .auth-nav {
+    left: 20px;
+  }
 }
 
 .auth-subtitle {
