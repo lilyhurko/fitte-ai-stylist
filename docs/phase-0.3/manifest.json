@@ -1,0 +1,34 @@
+{
+  "node": "v22.19.0",
+  "algorithm": "fitte-v2.11-critical-weather-guardrails",
+  "version": "phase03-v1",
+  "seed": "fitte-031",
+  "sourceHashes": {
+    "dataset.js": "252b665f0828855e3e0f90934d960014dd6aa008c87ad7de3f06035e56dc5f62",
+    "matrix.js": "65533b88f122a44788a4b5b4a36662414f4e234eed26682d520f25dd29a596c9",
+    "metrics.js": "ae3badc8f99c64c5e782e4cbb99281d4ad3198c5b6cfb99cea2a0688de80fba7",
+    "performance.js": "4308e37bfdad4060ea257c7d1b8c1421127bd9de3dfa4606317f806f0e58e7a7",
+    "probes.js": "909ba53452443bf2525d9560bd764e1ab77d4ce26826658eab75cfab5997029c",
+    "run.js": "562dcf52c6725b217f8195c3fbe48dbbdfaaa7af2b2db01af11c6157bb2c679e",
+    "summarize.js": "4e41f40b1e729731465ce816f385d65f67378ea5b96dda688396efbcf9cdfab8",
+    ".././captureV211.js": "ee9e51aea57eed24c805845a948cfe256ff3e8f9a71bb940a6efa87e0983eede",
+    ".././scenarios-v1.json": "d616030b125df652d6f17ea100dc59105e04610b9cecf65e6ffbdcfb2b28169f",
+    "../../config/algorithm.js": "7683d2996541916d803c9e1acf9d430c85a527223106edf94b0d436a87ec4e1e",
+    "../../outfitEngine.js": "8acfd5ce83dc27966fbccadf66dfd885d6a1e1eda889cfb1e8a8adcf112ebc46",
+    "../../services/recommendationSelectionService.js": "a3fcfb2a1d84104810f42e70e3dec1f11f3ef729b7caf8c735745481cb1ffe8c",
+    "../../services/attributeNormalizationService.js": "61bad93f8d4b604b89355b27bcb5f6e38325c4cb762f26e500911a548532b25f",
+    "../../services/preferenceLearningService.js": "8725bdb78792a80fffebc78d666495a08ede421ea9a0fc0720d2674b69af6f01",
+    "../../services/weatherScoringService.js": "6f522a1120d70ab244926a5d7e0fc1f77d8498b925c83d169b93f9d85844602d",
+    "../../controllers/feedbackController.js": "689cec7fb5f34fe6427a1cfca207aa6cd37148e97168f0ad0b8c503170c69596",
+    "../../../docs/v2.11-results-100-runs.json": "80c3e99e8ce8ae32a3a0465379b16317ad11a56921627bd5e479bb78124bb734",
+    "../../tests/controlledEvaluation.test.js": "4637f39092d126786f056772c50d72cbe8e15333e9eb876b17cb370f65fc4fe6"
+  },
+  "outputHashes": {
+    "dataset.json": "3147dd43c9e7bae13dc4e5291a4baa6ae761c18807fdb0a061aed99cf5e81560",
+    "matrix.json.gz": "0de727ade2b2fbdea0f93dab1f8dd6e8b36bbc2f53ab1e7030889a7dd60badec",
+    "winter.json.gz": "3c16fd4349a679d2649aebf9a3fa5d60932b74cd796cb9159c82dbb8c3d5cfc2",
+    "adaptive.json.gz": "10edf40a0b8caca8dc74a7c669b3d332f6a0fb3d1d2b7e372a2eca13bf4857c4",
+    "cells.csv": "3da4c3444f1f988656c8c3714ea7d8bbe2d8062d8faf4b5e92988070a5d65335",
+    "summary.json": "3b97f2b04746962b26f3fd68823636a6447eb08e7450fdcff85be9c72bc574d9"
+  }
+}
