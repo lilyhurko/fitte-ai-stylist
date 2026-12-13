@@ -294,11 +294,19 @@ const History = () => {
                                       size={10}
                                       aria-hidden="true"
                                     />
-                                    {feedback.label}
+                                    {comparison.suitability &&
+                                    !comparison.response
+                                      ? "Bez oceny"
+                                      : feedback.label}
                                   </span>
                                 </div>
                                 <p className="text-xs text-gray-700 leading-relaxed whitespace-pre-wrap mb-3">
+                                  {comparison.suitability?.status ===
+                                    "PARTIAL" && (
+                                    <strong>Zestaw niepełny. </strong>
+                                  )}
                                   {comparison.response ||
+                                    comparison.suitability?.message ||
                                     "Nie udało się zapisać odpowiedzi."}
                                 </p>
                               </div>

@@ -2,6 +2,7 @@ const {
   resolveMatchedItems,
   findMatchingClothes,
 } = require("./clothingMatchService");
+const { assessOutfit, outcome } = require("./suitabilityService");
 const sources = ["gemini", "groq", "fitte"];
 
 function validOrder(order) {
@@ -25,7 +26,7 @@ function visibleText(raw) {
     .trim();
 }
 
-function buildSnapshot(raw, clothes, selected, metrics) {
+function buildSnapshot(raw, clothes, selected, metrics, assessment) {
   const wardrobe = new Map(clothes.map((c) => [c.id, c]));
   const proposals = {};
   for (const source of sources) {
@@ -46,7 +47,24 @@ function buildSnapshot(raw, clothes, selected, metrics) {
       const { name, category, style, color } = item;
       return { id, name, category, style, color };
     });
-    proposals[source] = { response, items };
+    const proposal = { response, items };
+    if (assessment) {
+      // Ocena przed usunięciem atrybutów pogodowych z migawki.
+      let suitability;
+      if (source === "fitte") suitability = assessment.fitte;
+      else if (!clothes.length) suitability = outcome("UNAVAILABLE", "EMPTY");
+      else if (!response) suitability = outcome("UNAVAILABLE", "NO_RESPONSE");
+      else if (!items.length) suitability = outcome("UNAVAILABLE", "NO_MATCH");
+      else
+        suitability = assessOutfit(
+          items.map((i) => wardrobe.get(i.id)),
+          assessment.weather,
+        );
+      proposal.suitability = suitability;
+      // Pusta odpowiedź blokuje zapis głosu również po stronie serwera.
+      if (suitability.status !== "SUITABLE") proposal.response = "";
+    }
+    proposals[source] = proposal;
   }
   return { version: 1, proposals, metrics };
 }
@@ -83,8 +101,14 @@ function participantView(record, wardrobe) {
     return {
       id: "proposal-" + (index + 1),
       label: "Propozycja " + String.fromCharCode(65 + index),
+      ...(proposal.suitability && { suitability: proposal.suitability }),
       response: proposal.response,
-      items: proposal.items.map(({ id, name, category, color, style }) => ({
+      items: (["UNSUITABLE", "UNAVAILABLE"].includes(
+        proposal.suitability?.status,
+      )
+        ? []
+        : proposal.items
+      ).map(({ id, name, category, color, style }) => ({
         id,
         name,
         category,

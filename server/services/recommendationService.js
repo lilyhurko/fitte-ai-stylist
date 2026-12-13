@@ -1,12 +1,11 @@
 const { prisma } = require("../config/prisma");
 const { groq, GROQ_MODEL } = require("../config/aiClients");
-const { generateBestOutfits } = require("../outfitEngine");
+const { reliableOutfits, outcome, VERSION } = require("./suitabilityService");
 const { writeLog } = require("./logger");
 const { describeWeather } = require("./aiService");
 const { resilientOperation } = require("./resilienceService");
 const { estimateGroqCostUsd } = require("./aiCostService");
 const {
-  FITTE_ALGORITHM_VERSION,
   FITTE_EXPLANATION_PROMPT_VERSION,
   FITTE_EXPLANATION_CONFIG,
   RECENT_RECOMMENDATION_LIMIT,
@@ -46,7 +45,11 @@ async function askFitteEngine(
         createdAt: true,
       },
     });
-    const topRecommendations = generateBestOutfits(
+    const {
+      pool: topRecommendations,
+      suitability,
+      preview,
+    } = reliableOutfits(
       clothes,
       user,
       currentEvent,
@@ -60,10 +63,11 @@ async function askFitteEngine(
 
     if (topRecommendations.length === 0) {
       return {
-        explanation: recommendationAvailability.message,
+        explanation: suitability.message,
+        suitability,
         recommendation: null,
-        fitteItems: [],
-        algorithmVersion: FITTE_ALGORITHM_VERSION,
+        fitteItems: preview,
+        algorithmVersion: VERSION,
         recommendationAvailability,
       };
     }
@@ -166,12 +170,13 @@ async function askFitteEngine(
       scoreDetails: bestSet.details,
       explanation,
 
-      algorithmVersion: FITTE_ALGORITHM_VERSION,
+      algorithmVersion: VERSION,
       explanationModel,
       promptVersion: FITTE_EXPLANATION_PROMPT_VERSION,
       selectionSeed,
 
       contextSnapshot: {
+        suitability,
         recommendationAvailability,
         selectedCandidateIndex: selectionIndex,
         qualityPool: topRecommendations.map((candidate, index) => ({
@@ -215,8 +220,9 @@ async function askFitteEngine(
     return {
       explanation,
       recommendation,
+      suitability,
       fitteItems: bestSet.outfit,
-      algorithmVersion: FITTE_ALGORITHM_VERSION,
+      algorithmVersion: VERSION,
       recommendationAvailability,
     };
   } catch (error) {
@@ -230,7 +236,8 @@ async function askFitteEngine(
       explanation: "Nie udało się przygotować rekomendacji Fitte.",
       recommendation: null,
       fitteItems: [],
-      algorithmVersion: FITTE_ALGORITHM_VERSION,
+      algorithmVersion: VERSION,
+      suitability: outcome("UNAVAILABLE", "NO_RESPONSE"),
       recommendationAvailability: null,
     };
   }
