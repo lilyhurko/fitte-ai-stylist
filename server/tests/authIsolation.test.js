@@ -314,39 +314,18 @@ test("historia i wydarzenia są izolowane pomiędzy użytkownikami", async () =>
   }
 });
 test("użytkownik nie może ocenić cudzej analizy ani rekomendacji", async () => {
-  const originalAnalysisUpdateMany = prisma.analysis.updateMany;
-  const originalRecommendationFindFirst = prisma.outfitRecommendation.findFirst;
-
-  let analysisFeedbackApplied = false;
-
-  prisma.analysis.updateMany = async ({ where }) => {
-    const ownsAnalysis =
-      where.id === TEST_ANALYSES[0].id && where.userId === USER_A_ID;
-
-    if (ownsAnalysis) {
-      analysisFeedbackApplied = true;
-    }
-
-    return {
-      count: ownsAnalysis ? 1 : 0,
-    };
-  };
-
-  prisma.outfitRecommendation.findFirst = async ({ where }) => {
-    const ownsRecommendation =
-      where.id === RECOMMENDATION_A_ID && where.userId === USER_A_ID;
-
-    if (!ownsRecommendation) {
-      return null;
-    }
-
-    return {
-      id: RECOMMENDATION_A_ID,
-      userId: USER_A_ID,
-      clothIds: [TEST_CLOTHES[0].id],
-      status: "PENDING",
-    };
-  };
+  const originalTransaction = prisma.$transaction;
+  const owned =
+    (record) =>
+    async ({ where }) =>
+      where.id === record.id && where.userId === record.userId ? record : null;
+  prisma.$transaction = (operation) =>
+    operation({
+      analysis: { findFirst: owned(TEST_ANALYSES[0]) },
+      outfitRecommendation: {
+        findFirst: owned({ id: RECOMMENDATION_A_ID, userId: USER_A_ID }),
+      },
+    });
 
   const server = await startTestServer();
   const { port } = server.address();
@@ -371,7 +350,6 @@ test("użytkownik nie może ocenić cudzej analizy ani rekomendacji", async () =
     );
 
     assert.equal(analysisResponse.status, 404);
-    assert.equal(analysisFeedbackApplied, false);
 
     const recommendationResponse = await fetch(
       `${baseUrl}/recommendations/${RECOMMENDATION_A_ID}/feedback`,
@@ -390,8 +368,7 @@ test("użytkownik nie może ocenić cudzej analizy ani rekomendacji", async () =
 
     assert.equal(recommendationResponse.status, 404);
   } finally {
-    prisma.analysis.updateMany = originalAnalysisUpdateMany;
-    prisma.outfitRecommendation.findFirst = originalRecommendationFindFirst;
+    prisma.$transaction = originalTransaction;
 
     await stopTestServer(server);
   }

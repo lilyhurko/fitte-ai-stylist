@@ -26,6 +26,7 @@ model Analysis {
   recommendations OutfitRecommendation[]
   createdAt       DateTime               @default(now())
   comparisonOrder Json?
+  comparisonSnapshot Json?
 }
 
 model User {

@@ -21,14 +21,16 @@ const analyzeSchema = z.object({
     .default(22.5684),
 });
 
-const analysisFeedbackSchema = z.object({
-  modelType: z.enum(["gemini", "groq"], {
-    error: "Nieprawidłowy typ modelu",
-  }),
-  feedback: z.enum(["LIKE", "DISLIKE"], {
-    error: "Nieprawidłowa wartość feedbacku",
-  }),
-});
+const vote = z.enum(["LIKE", "DISLIKE"]);
+const analysisFeedbackSchema = z.union([
+  z
+    .object({
+      proposalId: z.enum(["proposal-1", "proposal-2", "proposal-3"]),
+      feedback: vote,
+    })
+    .strict(),
+  z.object({ modelType: z.enum(["gemini", "groq"]), feedback: vote }).strict(),
+]);
 
 const recommendationFeedbackSchema = z.object({
   feedback: z.enum(["LIKE", "DISLIKE"], {

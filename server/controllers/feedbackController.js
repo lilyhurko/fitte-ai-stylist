@@ -31,147 +31,171 @@ const parseWeights = (value) => {
   return typeof value === "object" && !Array.isArray(value) ? { ...value } : {};
 };
 
-const saveAnalysisFeedback = async (req, res, next) => {
-  const idValidation = objectIdSchema.safeParse(req.params.id);
-  const bodyValidation = analysisFeedbackSchema.safeParse(req.body);
-  if (!idValidation.success || !bodyValidation.success) {
-    return res.status(400).json({
-      error:
-        idValidation.error?.issues[0].message ||
-        bodyValidation.error?.issues[0].message,
-    });
-  }
-  try {
-    const { modelType, feedback } = bodyValidation.data;
-    const data =
-      modelType === "gemini"
-        ? { geminiScore: feedback === "LIKE" ? 1 : 0 }
-        : { groqScore: feedback === "LIKE" ? 1 : 0 };
-    const result = await prisma.analysis.updateMany({
-      where: { id: idValidation.data, userId: req.user.userId },
-      data,
-    });
-    if (result.count === 0)
-      return res.status(404).json({
-        error: "Nie znaleziono analizy należącej do tego użytkownika",
-      });
-    res.json({ success: true });
-  } catch (error) {
-    error.publicMessage = "Nie udało się zapisać feedbacku.";
-    next(error);
-  }
-};
+const { validOrder } = require("../services/comparisonService");
+const { setTimeout: delay } = require("node:timers/promises");
 
-const saveRecommendationFeedback = async (req, res, next) => {
-  const idValidation = objectIdSchema.safeParse(req.params.id);
-  const bodyValidation = recommendationFeedbackSchema.safeParse(req.body);
-  if (!idValidation.success || !bodyValidation.success) {
-    return res.status(400).json({
-      error:
-        idValidation.error?.issues[0].message ||
-        bodyValidation.error?.issues[0].message,
-    });
-  }
-  const userId = req.user.userId;
-  const { feedback, analysisId } = bodyValidation.data;
-  try {
-    const recommendation = await prisma.outfitRecommendation.findFirst({
-      where: { id: idValidation.data, userId },
-    });
-    if (!recommendation)
-      return res
-        .status(404)
-        .json({ error: "Nie znaleziono rekomendacji użytkownika" });
-    if (recommendation.status !== "PENDING")
-      return res
-        .status(409)
-        .json({ error: "Ta rekomendacja została już oceniona" });
+function rejectVote(statusCode = 409) {
+  throw Object.assign(new Error("Feedback rejected"), {
+    statusCode,
+    publicMessage:
+      statusCode === 404
+        ? "Nie znaleziono propozycji."
+        : "Nie można zmienić lub zapisać tej oceny.",
+  });
+}
 
-    if (analysisId) {
-      const analysis = await prisma.analysis.findFirst({
-        where: { id: analysisId, userId },
-        select: { id: true },
-      });
-      if (!analysis)
-        return res
-          .status(404)
-          .json({ error: "Nie znaleziono analizy użytkownika" });
+async function applyPreferences(tx, userId, clothes, feedback) {
+  const user = await tx.user.findUnique({
+    where: { id: userId },
+    select: { styleWeights: true, colorWeights: true },
+  });
+  if (!user) rejectVote(404);
+  const styleWeights = decayPreferenceWeights(parseWeights(user.styleWeights));
+
+  const colorWeights = decayPreferenceWeights(parseWeights(user.colorWeights));
+
+  const stylesToUpdate = new Set();
+  const colorsToUpdate = new Set();
+
+  clothes.forEach((item) => {
+    normalizeStyleNames(item.style).forEach((style) => {
+      stylesToUpdate.add(style);
+    });
+
+    const normalizedColor = normalizeColorName(item.color);
+
+    if (normalizedColor) {
+      colorsToUpdate.add(normalizedColor);
     }
-    const [user, clothes] = await Promise.all([
-      prisma.user.findUnique({
-        where: { id: userId },
-        select: { styleWeights: true, colorWeights: true },
-      }),
-      prisma.cloth.findMany({
-        where: { id: { in: recommendation.clothIds }, userId },
-      }),
-    ]);
-    if (!user)
-      return res.status(404).json({ error: "Nie znaleziono użytkownika" });
+  });
 
-    const styleWeights = decayPreferenceWeights(
-      parseWeights(user.styleWeights),
-    );
+  stylesToUpdate.forEach((style) => {
+    styleWeights[style] = adjustPreferenceWeight(styleWeights[style], feedback);
+  });
 
-    const colorWeights = decayPreferenceWeights(
-      parseWeights(user.colorWeights),
-    );
+  colorsToUpdate.forEach((color) => {
+    colorWeights[color] = adjustPreferenceWeight(colorWeights[color], feedback);
+  });
 
-    const stylesToUpdate = new Set();
-    const colorsToUpdate = new Set();
+  await tx.user.update({
+    where: { id: userId },
+    data: { styleWeights, colorWeights },
+  });
+}
 
-    clothes.forEach((item) => {
-      normalizeStyleNames(item.style).forEach((style) => {
-        stylesToUpdate.add(style);
-      });
-
-      const normalizedColor = normalizeColorName(item.color);
-
-      if (normalizedColor) {
-        colorsToUpdate.add(normalizedColor);
-      }
+async function recordVote(tx, userId, id, body, direct) {
+  const { feedback, proposalId } = body;
+  let recommendation;
+  if (direct) {
+    recommendation = await tx.outfitRecommendation.findFirst({
+      where: { id, userId },
     });
-
-    stylesToUpdate.forEach((style) => {
-      styleWeights[style] = adjustPreferenceWeight(
-        styleWeights[style],
-        feedback,
-      );
-    });
-
-    colorsToUpdate.forEach((color) => {
-      colorWeights[color] = adjustPreferenceWeight(
-        colorWeights[color],
-        feedback,
-      );
-    });
-
-    const operations = [
-      prisma.user.update({
-        where: { id: userId },
-        data: {
-          styleWeights,
-          colorWeights,
-        },
-      }),
-      prisma.outfitRecommendation.updateMany({
-        where: { id: idValidation.data, userId, status: "PENDING" },
-        data: { status: feedback === "LIKE" ? "LIKED" : "DISLIKED" },
-      }),
-    ];
-    if (analysisId)
-      operations.push(
-        prisma.analysis.updateMany({
-          where: { id: analysisId, userId },
-          data: { fitteScore: feedback === "LIKE" ? 1 : 0 },
-        }),
-      );
-    await prisma.$transaction(operations);
-    res.json({ success: true, styleWeights, colorWeights });
-  } catch (error) {
-    error.publicMessage = "Nie udało się zapisać oceny rekomendacji.";
-    next(error);
+    if (!recommendation) rejectVote(404);
+    if (
+      !recommendation.analysisId ||
+      (body.analysisId && body.analysisId !== recommendation.analysisId)
+    )
+      rejectVote();
+    id = recommendation.analysisId;
   }
-};
+  const analysis = await tx.analysis.findFirst({ where: { id, userId } });
+  if (!analysis) rejectVote(404);
+  const snapshot = analysis.comparisonSnapshot;
+  let source = direct ? "fitte" : body.modelType;
+  if (proposalId) {
+    if (!validOrder(analysis.comparisonOrder)) rejectVote();
+    source = analysis.comparisonOrder[Number(proposalId.at(-1)) - 1];
+  } else if (snapshot && !direct) rejectVote();
+  if (
+    snapshot &&
+    (snapshot.version !== 1 || !snapshot.proposals[source]?.response)
+  )
+    rejectVote();
 
+  const score = feedback === "LIKE" ? 1 : 0;
+  const field = source + "Score";
+  const status = score ? "LIKED" : "DISLIKED";
+  if (source === "fitte") {
+    const linked = await tx.outfitRecommendation.findMany({
+      where: { analysisId: id, userId },
+      take: 2,
+    });
+    if (linked.length !== 1 || (direct && linked[0].id !== recommendation.id))
+      rejectVote();
+    recommendation = linked[0];
+    if (snapshot) {
+      const items = snapshot.proposals.fitte.items;
+      if (
+        !items.length ||
+        items.length !== recommendation.clothIds.length ||
+        items.some((item, index) => item.id !== recommendation.clothIds[index])
+      )
+        rejectVote();
+    }
+  }
+  if (analysis[field] != null) {
+    if (
+      analysis[field] !== score ||
+      (recommendation && recommendation.status !== status)
+    )
+      rejectVote();
+    return;
+  }
+  if (recommendation) {
+    const claim = await tx.outfitRecommendation.updateMany({
+      where: {
+        id: recommendation.id,
+        userId,
+        analysisId: id,
+        status: "PENDING",
+      },
+      data: { status },
+    });
+    if (claim.count !== 1) rejectVote();
+  }
+  const saved = await tx.analysis.updateMany({
+    where: {
+      id,
+      userId,
+      OR: [{ [field]: null }, { [field]: { isSet: false } }],
+    },
+    data: { [field]: score },
+  });
+  if (saved.count !== 1) rejectVote();
+  if (recommendation) {
+    const clothes =
+      snapshot?.proposals.fitte.items ??
+      (await tx.cloth.findMany({
+        where: { id: { in: recommendation.clothIds }, userId },
+      }));
+    if (!clothes.length) rejectVote();
+    await applyPreferences(tx, userId, clothes, feedback);
+  }
+}
+
+function handler(schema, direct) {
+  return async (req, res, next) => {
+    const id = objectIdSchema.safeParse(req.params.id);
+    const body = schema.safeParse(req.body);
+    if (!id.success || !body.success)
+      return res.status(400).json({ error: "Nieprawidłowa ocena." });
+    for (let attempt = 0; ; attempt++) {
+      try {
+        await prisma.$transaction((tx) =>
+          recordVote(tx, req.user.userId, id.data, body.data, direct),
+        );
+        return res.json({ success: true });
+      } catch (error) {
+        if (error.code === "P2034" && attempt < 4) {
+          await delay(15 * 2 ** attempt);
+          continue;
+        }
+        error.publicMessage ||= "Nie udało się zapisać oceny.";
+        return next(error);
+      }
+    }
+  };
+}
+const saveAnalysisFeedback = handler(analysisFeedbackSchema, false);
+const saveRecommendationFeedback = handler(recommendationFeedbackSchema, true);
 module.exports = { saveAnalysisFeedback, saveRecommendationFeedback };
