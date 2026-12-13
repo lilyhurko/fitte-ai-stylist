@@ -213,8 +213,9 @@ const Calendar = () => {
                       ))}
                     </div>
                   ) : hasEvents ? (
-                    <span className="text-[10px] opacity-40 italic">
-                      Brak ubrań do zestawu
+                    <span className="text-xs leading-relaxed">
+                      {daysEvents[0].suitability?.message ||
+                        "Brak ubrań do zestawu"}
                     </span>
                   ) : (
                     <span className="text-[10px] text-gray-400 italic">

@@ -9,7 +9,7 @@ const { randomUUID } = require("node:crypto");
 const { createServer } = require("node:net");
 const jwt = require("jsonwebtoken");
 
-let prisma, db, server, dir, base;
+let prisma, db, server, dir, base, testWeather;
 before(async () => {
   const probe = createServer().listen(0, "127.0.0.1");
   await once(probe, "listening");
@@ -81,6 +81,10 @@ before(async () => {
     CLOUDINARY_API_SECRET: "test",
   });
   ({ prisma } = require("../../config/prisma"));
+  const weatherService = require("../../services/weatherService");
+  const liveWeather = weatherService.getLiveWeatherContext;
+  weatherService.getLiveWeatherContext = (...args) =>
+    testWeather ?? liveWeather(...args);
   const { app } = require("../../app");
   server = app.listen(0, "127.0.0.1");
   await once(server, "listening");
@@ -117,7 +121,7 @@ const user = () =>
       password: "test",
     },
   });
-async function fixture() {
+async function seedWardrobe() {
   const { id: userId } = await user();
   const clothes = [];
   for (const [category, name] of [
@@ -137,6 +141,10 @@ async function fixture() {
       }),
     );
   }
+  return { userId, clothes };
+}
+async function fixture() {
+  const { userId, clothes } = await seedWardrobe();
   const { status, body } = await request(userId, "/analyze", {
     query: "Okazja: Praca. Test",
   });
@@ -225,6 +233,13 @@ test("własność, powiązanie i zakaz wskazania modelu", async () => {
 });
 test("zapis i historia nie ujawniają źródeł, zmiana nazwy i usunięcie nie zmieniają zestawu", async () => {
   const { userId, body, analysis, clothes, vote, weights } = await fixture();
+  assert.ok(
+    body.anonymousComparisons.every((p) => p.suitability.status === "SUITABLE"),
+  );
+  assert.equal(
+    analysis.comparisonSnapshot.metrics.fitte.model,
+    "fitte-v2.12-outfit-suitability",
+  );
   assert.match(analysis.geminiResponse, /Gemini/);
   assert.match(analysis.groqResponse, /GPT-OSS/);
   assert.equal(
@@ -332,6 +347,11 @@ test("brak zestawu wyklucza głosowanie, anonimowy widok nie zawiera przyczyny s
   assert.equal(status, 200);
   const missing = body.anonymousComparisons.find((p) => !p.response);
   assert.ok(missing);
+  assert.ok(
+    body.anonymousComparisons.every(
+      (p) => p.suitability.status === "UNAVAILABLE" && !p.response,
+    ),
+  );
   assert.equal(
     (
       await request(userId, "/analyze/" + body.id + "/feedback", {
@@ -343,10 +363,65 @@ test("brak zestawu wyklucza głosowanie, anonimowy widok nie zawiera przyczyny s
   );
 });
 
+for (const expected of ["PARTIAL", "UNSUITABLE"]) {
+  test(
+    "Ocena " +
+      expected +
+      " zachowuje przyczynę w historii i wyklucza zmianę wag",
+    async (t) => {
+      const { userId, clothes } = await seedWardrobe();
+      if (expected === "PARTIAL") {
+        await prisma.cloth.delete({ where: { id: clothes[2].id } });
+      } else {
+        testWeather = require("../../scripts/phase03/dataset").weather.snow;
+        t.after(() => {
+          testWeather = undefined;
+        });
+        await prisma.cloth.updateMany({
+          where: { userId },
+          data: { warmthLevel: 1, waterResistance: "NONE" },
+        });
+      }
+      const { status, body } = await request(userId, "/analyze", {
+        query: "Okazja: Praca. Test",
+      });
+      assert.equal(status, 200);
+      assert.doesNotMatch(
+        JSON.stringify(body),
+        /gemini|groq|fitte|gpt-oss|czas:|UBRANIA:|durationMs|comparisonOrder|feedbackType|recommendationId/i,
+      );
+      assert.equal(body.anonymousComparisons.length, 3);
+      for (const p of body.anonymousComparisons) {
+        assert.equal(p.suitability.status, expected);
+        assert.ok(p.suitability.reasons.length);
+        assert.equal(p.response, "");
+        assert.equal(p.items.length, expected === "PARTIAL" ? 2 : 0);
+        assert.equal(
+          (
+            await request(userId, "/analyze/" + body.id + "/feedback", {
+              feedback: "LIKE",
+              proposalId: p.id,
+            })
+          ).status,
+          409,
+        );
+      }
+      assert.equal(
+        await prisma.outfitRecommendation.count({ where: { userId } }),
+        0,
+      );
+      const u = await prisma.user.findUnique({ where: { id: userId } });
+      assert.equal(u.styleWeights, null);
+      assert.equal(u.colorWeights, null);
+      await prisma.cloth.deleteMany({ where: { userId } });
+      assert.deepEqual((await request(userId, "/history")).body, [body]);
+    },
+  );
+}
 if (process.env.FITTE_TEST_CLIENT_DIST) {
   test("Chromium wyświetla trzy anonimowe karty i wysyła głos według pozycji", async () => {
     const { chromium } = require("playwright");
-    const { userId } = await fixture();
+    const { userId } = await seedWardrobe();
     const browser = await chromium.launch();
     try {
       const page = await browser.newPage({ serviceWorkers: "block" });
@@ -404,6 +479,37 @@ if (process.env.FITTE_TEST_CLIENT_DIST) {
         feedback: "LIKE",
       });
       await cards.first().locator("button:disabled").first().waitFor();
+      // Oddzielny test renderowania trzech przyczyn bez wywoływania dostawców.
+      const { outcome } = require("../../services/suitabilityService");
+      const states = [
+        outcome("PARTIAL", "SHOES"),
+        outcome("UNSUITABLE", "WEATHER"),
+        outcome("UNAVAILABLE", "NO_BASE"),
+      ];
+      await page.route("**/api/analyze", (route) =>
+        route.fulfill({
+          json: {
+            id: "test",
+            anonymousComparisons: states.map((suitability, i) => ({
+              id: "proposal-" + (i + 1),
+              label: "Propozycja " + String.fromCharCode(65 + i),
+              response: "",
+              items: [],
+              suitability,
+            })),
+          },
+        }),
+      );
+      await page.getByRole("button", { name: "Generuj propozycje" }).click();
+      await cards.first().getByRole("status").waitFor();
+      for (const [i, state] of states.entries()) {
+        assert.ok(
+          (await cards.nth(i).getByRole("status").innerText()).includes(
+            state.message,
+          ),
+        );
+        assert.equal(await cards.nth(i).locator("button:enabled").count(), 0);
+      }
     } finally {
       await browser.close();
     }

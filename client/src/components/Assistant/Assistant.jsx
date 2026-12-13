@@ -23,21 +23,24 @@ const Assistant = () => {
   const wardrobeReadiness = useMemo(() => {
     const hasTop = clothes.some((item) => item.category === "Góra");
 
-    const hasBottomOrDress = clothes.some(
-      (item) => item.category === "Dół" || item.category === "Sukienki",
+    const hasBottom = clothes.some((item) => item.category === "Dół");
+    const hasDress = clothes.some((item) => item.category === "Sukienki");
+    const hasShoes = clothes.some((item) =>
+      ["Obuwie", "Buty"].includes(item.category),
     );
-
-    const hasShoes = clothes.some((item) => item.category === "Obuwie");
-
     const missingParts = [];
-
-    if (!hasTop) missingParts.push("góry");
-    if (!hasBottomOrDress) missingParts.push("dołu lub sukienki");
-    if (!hasShoes) missingParts.push("obuwia");
-
+    if (!hasDress && !(hasTop && hasBottom))
+      missingParts.push(
+        hasTop
+          ? "dół lub sukienkę"
+          : hasBottom
+            ? "górę lub sukienkę"
+            : "sukienkę albo górę i dół",
+      );
+    if (!hasShoes) missingParts.push("obuwie");
     return {
       isEmpty: clothes.length === 0,
-      isComplete: hasTop && hasBottomOrDress && hasShoes,
+      isComplete: missingParts.length === 0,
       missingParts,
     };
   }, [clothes]);
@@ -186,13 +189,13 @@ const Assistant = () => {
             <p className="wardrobe-assistant-hint-title">
               {wardrobeReadiness.isEmpty
                 ? "Twoja garderoba jest jeszcze pusta"
-                : "Możemy stworzyć propozycję, ale szafa nie jest jeszcze kompletna"}
+                : "Zestaw nie jest jeszcze kompletny"}
             </p>
 
             <p className="wardrobe-assistant-hint-text">
               {wardrobeReadiness.isEmpty
                 ? "Dodaj pierwsze ubranie, aby Fitte mogło przygotować stylizację z Twojej prawdziwej szafy."
-                : `Dla pełniejszych zestawów warto dodać: ${wardrobeReadiness.missingParts.join(
+                : `Dodaj do szafy: ${wardrobeReadiness.missingParts.join(
                     ", ",
                   )}.`}
             </p>
@@ -317,16 +320,24 @@ const Assistant = () => {
                     </div>
 
                     {isUnavailable ? (
-                      <div className="comparison-no-items">
-                        Ta propozycja jest chwilowo niedostępna. Spróbuj
-                        wygenerować porównanie ponownie.
-                      </div>
+                      <p
+                        role="status"
+                        className="text-sm leading-relaxed text-fitte-brown-dark bg-fitte-cream rounded-xl p-3 mb-4"
+                      >
+                        {comparison.suitability?.status === "PARTIAL" && (
+                          <strong>Zestaw niepełny. </strong>
+                        )}
+                        {comparison.suitability?.message ||
+                          "Ta propozycja jest chwilowo niedostępna. Spróbuj ponownie."}
+                      </p>
                     ) : (
+                      <p className="text-sm text-gray-700 leading-relaxed mb-4">
+                        {comparison.response}
+                      </p>
+                    )}
+                    {(!isUnavailable ||
+                      comparison.suitability?.status === "PARTIAL") && (
                       <>
-                        <p className="text-sm text-gray-700 leading-relaxed mb-4">
-                          {comparison.response}
-                        </p>
-
                         {comparison.items?.length > 0 ? (
                           <div className="comparison-items">
                             {comparison.items.map((cloth) =>
@@ -360,7 +371,9 @@ const Assistant = () => {
 
                   <div className="comparison-feedback">
                     <span className="comparison-feedback-question">
-                      Czy założyłabyś tę stylizację?
+                      {isUnavailable
+                        ? "Ocena niedostępna"
+                        : "Czy założyłabyś tę stylizację?"}
                     </span>
 
                     <div className="flex gap-2">
