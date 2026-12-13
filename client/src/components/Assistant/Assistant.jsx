@@ -47,6 +47,7 @@ const Assistant = () => {
   const [results, setResults] = useState(null);
   const [generationError, setGenerationError] = useState("");
 
+  const [voteError, setVoteError] = useState("");
   const [comparisonFeedback, setComparisonFeedback] = useState({});
 
   const occasions = ["Randka", "Praca", "Casual", "Impreza", "Sport", "Podróż"];
@@ -120,6 +121,7 @@ const Assistant = () => {
         return;
       }
 
+      setVoteError("");
       setResults(data);
       setComparisonFeedback({});
     } catch (error) {
@@ -133,63 +135,37 @@ const Assistant = () => {
   };
 
   const handleComparisonFeedback = async (comparison, feedbackType) => {
-    const analysisId = results?.id || results?._id;
-
-    if (!analysisId || comparisonFeedback[comparison.id]) return;
-
+    if (!results?.id || comparisonFeedback[results.id + comparison.id]) return;
+    const analysisId = results.id;
+    setVoteError("");
     try {
-      if (comparison.feedbackType === "fitte") {
-        const response = await fetch(
-          `${API_BASE_URL}/recommendations/${comparison.recommendationId}/feedback`,
-          {
-            method: "POST",
-            credentials: "include",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              feedback: feedbackType,
-              analysisId,
-            }),
-          },
+      const response = await fetch(
+        `${API_BASE_URL}/analyze/${analysisId}/feedback`,
+        {
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            proposalId: comparison.id,
+            feedback: feedbackType,
+          }),
+        },
+      );
+      if (response.status === 401 || response.status === 403) return logout();
+      if (!response.ok) {
+        setVoteError(
+          response.status === 409
+            ? "Ocena jest już zapisana lub niedostępna. Sprawdź historię."
+            : "Nie zapisano oceny. Spróbuj ponownie.",
         );
-
-        if (response.status === 401 || response.status === 403) {
-          logout();
-          return;
-        }
-
-        if (!response.ok) return;
-      } else {
-        const response = await fetch(
-          `${API_BASE_URL}/analyze/${analysisId}/feedback`,
-          {
-            method: "POST",
-            credentials: "include",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              modelType: comparison.feedbackType,
-              feedback: feedbackType,
-            }),
-          },
-        );
-
-        if (response.status === 401 || response.status === 403) {
-          logout();
-          return;
-        }
-
-        if (!response.ok) return;
+        return;
       }
-
-      setComparisonFeedback((previousFeedback) => ({
-        ...previousFeedback,
-        [comparison.id]: feedbackType,
+      setComparisonFeedback((previous) => ({
+        ...previous,
+        [analysisId + comparison.id]: feedbackType,
       }));
-    } catch (error) {
-      console.error("Nie udało się zapisać anonimowej oceny:", error);
+    } catch {
+      setVoteError("Nie udało się potwierdzić zapisu oceny. Spróbuj ponownie.");
     }
   };
   return (
@@ -264,16 +240,7 @@ const Assistant = () => {
           />
 
           <div className="flex flex-col-reverse md:flex-row md:justify-between md:items-center gap-4 mt-5">
-            <div className="flex flex-wrap gap-2 md:gap-3 items-center text-[9px] font-bold opacity-50">
-              <span className="w-full md:w-auto">
-                AKTYWNE SILNIKI BADAWCZE:
-              </span>
-              <span>GEMINI 2.5</span>
-              <span>•</span>
-              <span>GPT-OSS 120B</span>
-              <span>•</span>
-              <span>FITTE ENGINE</span>
-            </div>
+            <span className="text-xs">Kolejność propozycji jest losowa.</span>
             <button
               onClick={handleGenerate}
               disabled={loading}
@@ -322,6 +289,7 @@ const Assistant = () => {
 
       {results && (
         <section className="mt-8 md:mt-16 animate-fade-in">
+          {voteError && <p role="alert">{voteError}</p>}
           <div className="results-intro">
             <p className="results-eyebrow">PORÓWNANIE</p>
             <h3 className="font-playfair text-xl md:text-2xl">
@@ -335,7 +303,7 @@ const Assistant = () => {
 
           <div className="results-grid">
             {results.anonymousComparisons?.map((comparison) => {
-              const feedback = comparisonFeedback[comparison.id];
+              const feedback = comparisonFeedback[results.id + comparison.id];
               const isUnavailable = !comparison.response?.trim();
               return (
                 <article
@@ -359,26 +327,26 @@ const Assistant = () => {
                           {comparison.response}
                         </p>
 
-                        {comparison.availability?.status === "SINGLE" && (
-                          <div
-                            className="recommendation-availability-note"
-                            role="status"
-                          >
-                            {comparison.availability.message}
-                          </div>
-                        )}
-
                         {comparison.items?.length > 0 ? (
                           <div className="comparison-items">
-                            {comparison.items.map((cloth) => (
-                              <img
-                                key={cloth.id}
-                                src={cloth.imageUrl}
-                                alt={cloth.name}
-                                className="w-14 h-18 object-contain bg-white rounded-xl p-1 shadow-sm flex-shrink-0"
-                                title={cloth.name}
-                              />
-                            ))}
+                            {comparison.items.map((cloth) =>
+                              cloth.imageUrl ? (
+                                <img
+                                  key={cloth.id}
+                                  src={cloth.imageUrl}
+                                  alt={cloth.name}
+                                  className="w-14 h-18 object-contain bg-white rounded-xl p-1 shadow-sm flex-shrink-0"
+                                  title={cloth.name}
+                                />
+                              ) : (
+                                <span
+                                  key={cloth.id}
+                                  className="text-xs break-words"
+                                >
+                                  {cloth.name}
+                                </span>
+                              ),
+                            )}
                           </div>
                         ) : (
                           <div className="comparison-no-items">
@@ -401,7 +369,7 @@ const Assistant = () => {
                         onClick={() =>
                           handleComparisonFeedback(comparison, "LIKE")
                         }
-                        disabled={Boolean(feedback)}
+                        disabled={isUnavailable || Boolean(feedback)}
                         aria-label={`Polub ${comparison.label}`}
                         className={`comparison-feedback-button ${
                           feedback === "LIKE"
@@ -418,7 +386,7 @@ const Assistant = () => {
                         onClick={() =>
                           handleComparisonFeedback(comparison, "DISLIKE")
                         }
-                        disabled={Boolean(feedback)}
+                        disabled={isUnavailable || Boolean(feedback)}
                         aria-label={`Odrzuć ${comparison.label}`}
                         className={`comparison-feedback-button ${
                           feedback === "DISLIKE"

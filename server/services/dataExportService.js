@@ -1,5 +1,7 @@
 const { prisma } = require("../config/prisma");
 
+const { participantView } = require("./comparisonService");
+
 const createUserDataExport = async (userId) => {
   const [user, clothes, clothingDrafts, events, analyses, recommendations] =
     await Promise.all([
@@ -60,8 +62,20 @@ const createUserDataExport = async (userId) => {
     return null;
   }
 
+  const wardrobe = new Map(clothes.map((item) => [item.id, item]));
+  const pending = new Set(
+    analyses
+      .filter(
+        (a) =>
+          a.comparisonSnapshot &&
+          Object.entries(a.comparisonSnapshot.proposals).some(
+            ([source, p]) => p.response && a[source + "Score"] == null,
+          ),
+      )
+      .map((a) => a.id),
+  );
   return {
-    exportFormatVersion: 1,
+    exportFormatVersion: 2,
     exportedAt: new Date().toISOString(),
     user,
     wardrobe: {
@@ -71,8 +85,10 @@ const createUserDataExport = async (userId) => {
     calendar: {
       events,
     },
-    analyses,
-    recommendations,
+    analyses: analyses.map((a) =>
+      pending.has(a.id) ? participantView(a, wardrobe) : a,
+    ),
+    recommendations: recommendations.filter((r) => !pending.has(r.analysisId)),
   };
 };
 

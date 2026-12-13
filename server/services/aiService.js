@@ -97,7 +97,7 @@ PYTANIE UŻYTKOWNIKA: ${query}
 `;
 };
 
-async function askGemini(query, context, weatherInput, requestId) {
+async function askGemini(query, context, weatherInput, requestId, metric = {}) {
   if (process.env.E2E_MODE === "true") {
     return [
       "Testowa propozycja Gemini.",
@@ -122,7 +122,7 @@ async function askGemini(query, context, weatherInput, requestId) {
     const outputTokens = usage?.candidatesTokenCount ?? null;
     const thoughtsTokens = usage?.thoughtsTokenCount ?? null;
 
-    writeLog("info", "ai_token_usage", {
+    const usageLog = {
       requestId,
       provider: "gemini",
       model: "gemini-2.5-flash",
@@ -136,7 +136,13 @@ async function askGemini(query, context, weatherInput, requestId) {
         thoughtsTokens,
       }),
       costType: "estimate",
-    });
+    };
+    writeLog("info", "ai_token_usage", usageLog);
+    metric.model = usageLog.model;
+    metric.estimatedCostUsd =
+      promptTokens == null || outputTokens == null
+        ? null
+        : usageLog.estimatedCostUsd;
     return result.response.text();
   } catch (error) {
     writeLog("warn", "gemini_fallback", {
@@ -153,7 +159,13 @@ async function askGemini(query, context, weatherInput, requestId) {
   }
 }
 
-async function askGroqCloud(query, context, weatherInput, requestId) {
+async function askGroqCloud(
+  query,
+  context,
+  weatherInput,
+  requestId,
+  metric = {},
+) {
   if (process.env.E2E_MODE === "true") {
     return [
       "Testowa propozycja GPT-OSS.",
@@ -182,7 +194,7 @@ async function askGroqCloud(query, context, weatherInput, requestId) {
     const cachedInputTokens =
       usage?.prompt_tokens_details?.cached_tokens ?? null;
 
-    writeLog("info", "ai_token_usage", {
+    const usageLog = {
       requestId,
       provider: "groq",
       operation: "comparison_response",
@@ -197,7 +209,13 @@ async function askGroqCloud(query, context, weatherInput, requestId) {
         cachedInputTokens,
       }),
       costType: "estimate",
-    });
+    };
+    writeLog("info", "ai_token_usage", usageLog);
+    metric.model = usageLog.model;
+    metric.estimatedCostUsd =
+      promptTokens == null || outputTokens == null
+        ? null
+        : usageLog.estimatedCostUsd;
 
     const content = chatCompletion.choices?.[0]?.message?.content?.trim();
 
@@ -212,7 +230,7 @@ async function askGroqCloud(query, context, weatherInput, requestId) {
       return "";
     }
 
-    return content;
+    return chatCompletion.choices[0].message.content;
   } catch (error) {
     writeLog("warn", "groq_fallback", {
       provider: "groq",

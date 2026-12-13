@@ -29,6 +29,7 @@ async function askFitteEngine(
   selectedOccasion,
   weatherContext,
   requestId,
+  metric = {},
 ) {
   try {
     const recommendationHistory = await prisma.outfitRecommendation.findMany({
@@ -60,7 +61,7 @@ async function askFitteEngine(
     if (topRecommendations.length === 0) {
       return {
         explanation: recommendationAvailability.message,
-        recommendationId: null,
+        recommendation: null,
         fitteItems: [],
         algorithmVersion: FITTE_ALGORITHM_VERSION,
         recommendationAvailability,
@@ -119,7 +120,7 @@ async function askFitteEngine(
         const cachedInputTokens =
           usage?.prompt_tokens_details?.cached_tokens ?? null;
 
-        writeLog("info", "ai_token_usage", {
+        const usageLog = {
           requestId,
           provider: "groq",
           operation: "fitte_explanation",
@@ -134,7 +135,13 @@ async function askFitteEngine(
             cachedInputTokens,
           }),
           costType: "estimate",
-        });
+        };
+        writeLog("info", "ai_token_usage", usageLog);
+        metric.explanationModel = usageLog.model;
+        metric.estimatedCostUsd =
+          promptTokens == null || outputTokens == null
+            ? null
+            : usageLog.estimatedCostUsd;
 
         const generatedExplanation =
           chatCompletion.choices[0]?.message?.content;
@@ -152,66 +159,62 @@ async function askFitteEngine(
         });
       }
     }
-    const newRec = await prisma.outfitRecommendation.create({
-      data: {
-        userId: user.id,
-        clothIds: bestSet.outfit.map((i) => i.id),
-        score: bestSet.totalScore,
-        scoreDetails: bestSet.details,
-        explanation,
+    const recommendation = {
+      userId: user.id,
+      clothIds: bestSet.outfit.map((i) => i.id),
+      score: bestSet.totalScore,
+      scoreDetails: bestSet.details,
+      explanation,
 
-        algorithmVersion: FITTE_ALGORITHM_VERSION,
-        explanationModel,
-        promptVersion: FITTE_EXPLANATION_PROMPT_VERSION,
-        selectionSeed,
+      algorithmVersion: FITTE_ALGORITHM_VERSION,
+      explanationModel,
+      promptVersion: FITTE_EXPLANATION_PROMPT_VERSION,
+      selectionSeed,
 
-        contextSnapshot: {
-          recommendationAvailability,
-          selectedCandidateIndex: selectionIndex,
-          qualityPool: topRecommendations.map((candidate, index) => ({
-            index,
-            clothIds: candidate.outfit.map((item) => item.id),
-            totalScore: candidate.totalScore,
-          })),
-          recentRecommendations: recommendationHistory.map(
-            (recommendation) => ({
-              id: recommendation.id,
-              clothIds: recommendation.clothIds,
-              createdAt: recommendation.createdAt.toISOString(),
-            }),
-          ),
-          selectedOccasion,
-          appliedOccasion: bestSet.details.appliedOccasion || null,
-          weatherContext,
-          event: currentEvent
-            ? {
-                id: currentEvent.id,
-                title: currentEvent.title,
-                occasion: currentEvent.occasion,
-                formality: currentEvent.formality,
-                date: currentEvent.date
-                  ? new Date(currentEvent.date).toISOString()
-                  : null,
-              }
-            : null,
-        },
+      contextSnapshot: {
+        recommendationAvailability,
+        selectedCandidateIndex: selectionIndex,
+        qualityPool: topRecommendations.map((candidate, index) => ({
+          index,
+          clothIds: candidate.outfit.map((item) => item.id),
+          totalScore: candidate.totalScore,
+        })),
+        recentRecommendations: recommendationHistory.map((recommendation) => ({
+          id: recommendation.id,
+          clothIds: recommendation.clothIds,
+          createdAt: recommendation.createdAt.toISOString(),
+        })),
+        selectedOccasion,
+        appliedOccasion: bestSet.details.appliedOccasion || null,
+        weatherContext,
+        event: currentEvent
+          ? {
+              id: currentEvent.id,
+              title: currentEvent.title,
+              occasion: currentEvent.occasion,
+              formality: currentEvent.formality,
+              date: currentEvent.date
+                ? new Date(currentEvent.date).toISOString()
+                : null,
+            }
+          : null,
+      },
 
-        generationConfig: {
-          explanation: FITTE_EXPLANATION_CONFIG,
-          recommendation: {
-            recentRecommendationLimit: RECENT_RECOMMENDATION_LIMIT,
-            repetitionPenalties: REPETITION_PENALTIES,
-            qualityPoolMaxScoreGap: QUALITY_POOL_MAX_SCORE_GAP,
-            qualityPoolSize: topRecommendations.length,
-            selectionStrategy: "sha256-seeded-index",
-          },
+      generationConfig: {
+        explanation: FITTE_EXPLANATION_CONFIG,
+        recommendation: {
+          recentRecommendationLimit: RECENT_RECOMMENDATION_LIMIT,
+          repetitionPenalties: REPETITION_PENALTIES,
+          qualityPoolMaxScoreGap: QUALITY_POOL_MAX_SCORE_GAP,
+          qualityPoolSize: topRecommendations.length,
+          selectionStrategy: "sha256-seeded-index",
         },
       },
-    });
+    };
 
     return {
       explanation,
-      recommendationId: newRec.id,
+      recommendation,
       fitteItems: bestSet.outfit,
       algorithmVersion: FITTE_ALGORITHM_VERSION,
       recommendationAvailability,
@@ -225,7 +228,7 @@ async function askFitteEngine(
 
     return {
       explanation: "Nie udało się przygotować rekomendacji Fitte.",
-      recommendationId: null,
+      recommendation: null,
       fitteItems: [],
       algorithmVersion: FITTE_ALGORITHM_VERSION,
       recommendationAvailability: null,

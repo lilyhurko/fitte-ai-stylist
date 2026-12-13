@@ -3,12 +3,15 @@ const { analyzeSchema } = require("../validators/analysisValidators");
 const { getLiveWeatherContext } = require("../services/weatherService");
 const { askGemini, askGroqCloud } = require("../services/aiService");
 const { askFitteEngine } = require("../services/recommendationService");
-const {
-  generateContextString,
-  resolveMatchedItems,
-} = require("../services/clothingMatchService");
+const { generateContextString } = require("../services/clothingMatchService");
 const { writeLog } = require("../services/logger");
 const { isNonOutfitItem } = require("../outfitEngine");
+
+const {
+  buildSnapshot,
+  participantView,
+} = require("../services/comparisonService");
+const { GROQ_MODEL } = require("../config/aiClients");
 
 const shuffle = (items) => {
   const result = [...items];
@@ -61,12 +64,18 @@ const analyze = async (req, res, next) => {
     }
     writeLog("info", "ai_analysis_started", { requestId: req.requestId });
 
+    const metrics = {
+      gemini: { model: "gemini-2.5-flash", estimatedCostUsd: null },
+      groq: { model: GROQ_MODEL, estimatedCostUsd: null },
+      fitte: { estimatedCostUsd: null },
+    };
     const geminiStart = Date.now();
     const geminiResponse = await askGemini(
       query,
       context,
       weatherContext,
       req.requestId,
+      metrics.gemini,
     );
     const geminiTime = Date.now() - geminiStart;
     writeLog(
@@ -91,6 +100,7 @@ const analyze = async (req, res, next) => {
       context,
       weatherContext,
       req.requestId,
+      metrics.groq,
     );
     const groqTime = Date.now() - groqStart;
     writeLog(
@@ -117,6 +127,7 @@ const analyze = async (req, res, next) => {
       selectedOccasion,
       weatherContext,
       req.requestId,
+      metrics.fitte,
     );
     const fitteTime = Date.now() - fitteStart;
     writeLog(
@@ -132,88 +143,45 @@ const analyze = async (req, res, next) => {
         durationMs: fitteTime,
       },
     );
-    const geminiResolved = resolveMatchedItems(geminiResponse, clothes);
-    const groqResolved = resolveMatchedItems(groqResponse, clothes);
-
-    const geminiUnavailable =
-      geminiResponse === "Model Gemini jest chwilowo niedostępny.";
-
-    const groqUnavailable =
-      groqResponse === "Model Groq jest chwilowo niedostępny." ||
-      !groqResponse?.trim();
-
-    const comparisonOrder = shuffle(["gemini", "groq", "fitte"]);
-
-    const record = await prisma.analysis.create({
-      data: {
-        query,
-        geminiResponse: `${geminiResponse} (Czas: ${geminiTime}ms)`,
-        groqResponse: `${groqResponse} (Czas: ${groqTime}ms)`,
-        fitteResponse: `${fitteResult.explanation} (Czas: ${fitteTime}ms)`,
-        contextUsed: context,
-        comparisonOrder,
-        userId,
+    metrics.gemini.durationMs = geminiTime;
+    metrics.groq.durationMs = groqTime;
+    metrics.fitte.durationMs = fitteTime;
+    metrics.fitte.model = fitteResult.algorithmVersion;
+    const comparisonSnapshot = buildSnapshot(
+      {
+        gemini: geminiResponse,
+        groq: groqResponse,
+        fitte: fitteResult.explanation,
       },
-    });
-
-    if (fitteResult.recommendationId) {
-      const linkResult = await prisma.outfitRecommendation.updateMany({
-        where: {
-          id: fitteResult.recommendationId,
-          userId,
-        },
+      clothes,
+      fitteResult.fitteItems,
+      metrics,
+    );
+    const record = await prisma.$transaction(async (tx) => {
+      const analysis = await tx.analysis.create({
         data: {
-          analysisId: record.id,
+          query,
+          userId,
+          geminiResponse,
+          groqResponse,
+          fitteResponse: fitteResult.explanation,
+          comparisonOrder: shuffle(["gemini", "groq", "fitte"]),
+          comparisonSnapshot,
         },
       });
-
-      if (linkResult.count === 0) {
-        writeLog("warn", "recommendation_analysis_link_failed", {
-          requestId: req.requestId,
-          analysisId: record.id,
+      if (fitteResult.recommendation) {
+        await tx.outfitRecommendation.create({
+          data: {
+            ...fitteResult.recommendation,
+            analysisId: analysis.id,
+          },
         });
       }
-    }
-
-    const comparisonSources = {
-      gemini: {
-        response: geminiUnavailable ? "" : geminiResolved.cleanText,
-        items: geminiUnavailable ? [] : geminiResolved.items,
-        status: geminiUnavailable ? "unavailable" : "success",
-        feedbackType: "gemini",
-      },
-      groq: {
-        response: groqUnavailable ? "" : groqResolved.cleanText,
-        items: groqUnavailable ? [] : groqResolved.items,
-        status: groqUnavailable ? "unavailable" : "success",
-        feedbackType: "groq",
-      },
-      fitte: {
-        response: `${fitteResult.explanation} (Czas: ${fitteTime}ms)`,
-        items: fitteResult.fitteItems,
-        feedbackType: "fitte",
-        recommendationId: fitteResult.recommendationId,
-        availability: fitteResult.recommendationAvailability,
-      },
-    };
-
-    const anonymousComparisons = comparisonOrder.map((source, index) => ({
-      id: `proposal-${index + 1}`,
-      label: `Propozycja ${String.fromCharCode(65 + index)}`,
-      ...comparisonSources[source],
-    }));
-
-    res.json({
-      ...record,
-      fitteRecommendation: {
-        response: `${fitteResult.explanation} (Czas: ${fitteTime}ms)`,
-        items: fitteResult.fitteItems,
-        recommendationId: fitteResult.recommendationId,
-        availability: fitteResult.recommendationAvailability,
-      },
-      anonymousComparisons,
-      weatherContext,
+      return analysis;
     });
+    res.json(
+      participantView(record, new Map(clothes.map((item) => [item.id, item]))),
+    );
   } catch (error) {
     error.publicMessage = "Błąd serwera podczas analizy AI.";
     next(error);

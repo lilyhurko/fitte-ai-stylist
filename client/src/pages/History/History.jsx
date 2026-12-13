@@ -264,6 +264,12 @@ const History = () => {
                       id={`history-details-${item.id}`}
                       className="border-t border-fitte-sand/20 p-4 md:p-6 bg-[#faf8f5]/50 rounded-b-2xl md:rounded-b-3xl space-y-4 md:space-y-6"
                     >
+                      {item.provenance === "legacy-reconstructed" && (
+                        <p className="text-xs">
+                          Odtworzono z aktualnej garderoby. Zestawy mogą różnić
+                          się od pierwotnych.
+                        </p>
+                      )}
                       <div className="history-ai-grid grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
                         {item.anonymousComparisons?.map((comparison) => {
                           const feedback =
@@ -298,15 +304,24 @@ const History = () => {
                               </div>
                               {comparison.items?.length > 0 && (
                                 <div className="flex gap-1.5 bg-fitte-sand/10 p-2 rounded-xl justify-center items-center border border-fitte-sand/20 mt-auto overflow-x-auto">
-                                  {comparison.items.map((cloth) => (
-                                    <img
-                                      key={cloth.id}
-                                      src={cloth.imageUrl}
-                                      alt={cloth.name}
-                                      className="w-10 h-14 md:w-12 md:h-16 object-contain bg-white rounded-lg p-1 shadow-2xs shrink-0"
-                                      title={cloth.name}
-                                    />
-                                  ))}
+                                  {comparison.items.map((cloth) =>
+                                    cloth.imageUrl ? (
+                                      <img
+                                        key={cloth.id}
+                                        src={cloth.imageUrl}
+                                        alt={cloth.name}
+                                        className="w-10 h-14 md:w-12 md:h-16 object-contain bg-white rounded-lg p-1 shadow-2xs shrink-0"
+                                        title={cloth.name}
+                                      />
+                                    ) : (
+                                      <span
+                                        key={cloth.id}
+                                        className="text-xs break-words"
+                                      >
+                                        {cloth.name}
+                                      </span>
+                                    ),
+                                  )}
                                 </div>
                               )}
                             </article>

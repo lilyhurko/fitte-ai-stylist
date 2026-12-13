@@ -14,33 +14,19 @@ const deleteClothWithDependencies = async ({ clothId, userId, requestId }) => {
     return false;
   }
 
-  const [events, recommendations] = await Promise.all([
-    prisma.event.findMany({
-      where: {
-        userId,
-        outfitIds: {
-          has: clothId,
-        },
+  // Identyfikatory w historii opisują zestaw z chwili wyboru.
+  const events = await prisma.event.findMany({
+    where: {
+      userId,
+      outfitIds: {
+        has: clothId,
       },
-      select: {
-        id: true,
-        outfitIds: true,
-      },
-    }),
-
-    prisma.outfitRecommendation.findMany({
-      where: {
-        userId,
-        clothIds: {
-          has: clothId,
-        },
-      },
-      select: {
-        id: true,
-        clothIds: true,
-      },
-    }),
-  ]);
+    },
+    select: {
+      id: true,
+      outfitIds: true,
+    },
+  });
 
   const databaseOperations = [
     ...events.map((event) =>
@@ -49,17 +35,6 @@ const deleteClothWithDependencies = async ({ clothId, userId, requestId }) => {
         data: {
           outfitIds: {
             set: event.outfitIds.filter((id) => id !== clothId),
-          },
-        },
-      }),
-    ),
-
-    ...recommendations.map((recommendation) =>
-      prisma.outfitRecommendation.update({
-        where: { id: recommendation.id },
-        data: {
-          clothIds: {
-            set: recommendation.clothIds.filter((id) => id !== clothId),
           },
         },
       }),

@@ -347,7 +347,7 @@ const deleteCloth = async (req, res, next) => {
 
     res.json({
       success: true,
-      message: "Ubranie i jego powiązania zostały usunięte.",
+      message: "Usunięto ubranie z garderoby. Historia stylizacji została zachowana.",
     });
   } catch (error) {
     error.publicMessage = "Błąd usuwania ubrania.";
