@@ -56,10 +56,14 @@ function findMatchingClothes(llmResponse, clothes) {
     if (colorMatch || nameKeywordMatch) matched.push(cloth);
   });
 
+  const seen = new Set();
   return matched
-    .filter((item, index, items) =>
-      items.findIndex((candidate) => candidate.id === item.id || candidate._id === item._id) === index,
-    )
+    .filter((item) => {
+      const id = String(item.id ?? "").trim() || String(item._id ?? "").trim();
+      if (!id || seen.has(id)) return false;
+      seen.add(id);
+      return true;
+    })
     .slice(0, 3);
 }
 
