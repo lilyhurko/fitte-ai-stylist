@@ -1,0 +1,3155 @@
+{
+  "version": "phase03-v1",
+  "seed": "fitte-031",
+  "profiles": {
+    "minimal": {
+      "styleWeights": {
+        "Minimalizm": 1.5
+      },
+      "colorWeights": {
+        "czarny": 1.4
+      }
+    },
+    "elegant": {
+      "styleWeights": {
+        "Classic": 1.5
+      },
+      "colorWeights": {
+        "granatowy": 1.4
+      }
+    },
+    "casual": {
+      "styleWeights": {
+        "Casual": 1.5
+      },
+      "colorWeights": {
+        "biały": 1.4
+      }
+    },
+    "sporty": {
+      "styleWeights": {
+        "Sport": 1.5
+      },
+      "colorWeights": {
+        "szary": 1.4
+      }
+    },
+    "mixed": {
+      "styleWeights": {
+        "Classic": 1.3,
+        "Casual": 1.2,
+        "Sport": 0.8,
+        "Chic": 1.1
+      },
+      "colorWeights": {
+        "biały": 1.2,
+        "czarny": 1.1
+      }
+    },
+    "coldStart": {
+      "styleWeights": {},
+      "colorWeights": {}
+    }
+  },
+  "wardrobes": {
+    "16": [
+      {
+        "id": "g0",
+        "category": "Góra",
+        "name": "Koszulka g0",
+        "style": "Sport",
+        "color": "biały",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g1",
+        "category": "Góra",
+        "name": "Koszula g1",
+        "style": "Romantic",
+        "color": "kremowy",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g2",
+        "category": "Góra",
+        "name": "Sweter g2",
+        "style": "Classic",
+        "color": "kremowy",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g3",
+        "category": "Góra",
+        "name": "Koszulka g3",
+        "style": "Romantic",
+        "color": "czarny",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g4",
+        "category": "Góra",
+        "name": "Koszula g4",
+        "style": "Minimalizm",
+        "color": "czarny",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g5",
+        "category": "Dół",
+        "name": "Spódnica g5",
+        "style": "Casual",
+        "color": "szary",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g6",
+        "category": "Dół",
+        "name": "Jeansy g6",
+        "style": "Minimalizm",
+        "color": "szary",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g7",
+        "category": "Dół",
+        "name": "Spodnie g7",
+        "style": "Sport",
+        "color": "beżowy",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g8",
+        "category": "Obuwie",
+        "name": "Sandały g8",
+        "style": "Romantic",
+        "color": "biały",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "LEATHER"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g9",
+        "category": "Obuwie",
+        "name": "Sneakersy g9",
+        "style": "Sport",
+        "color": "beżowy",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "LEATHER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g10",
+        "category": "Obuwie",
+        "name": "Botki g10",
+        "style": "Casual",
+        "color": "beżowy",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "LEATHER"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g11",
+        "category": "Sukienki",
+        "name": "Sukienka g11",
+        "style": "Casual",
+        "color": "kremowy",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g12",
+        "category": "Sukienki",
+        "name": "Sukienka g12",
+        "style": "Sport",
+        "color": "kremowy",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g13",
+        "category": "Sukienki",
+        "name": "Sukienka g13",
+        "style": "Sport",
+        "color": "kremowy",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g14",
+        "category": "Sukienki",
+        "name": "Sukienka g14",
+        "style": "Streetwear",
+        "color": "granatowy",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g15",
+        "category": "Okrycia wierzchnie",
+        "name": "Płaszcz g15",
+        "style": "Casual",
+        "color": "granatowy",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      }
+    ],
+    "40": [
+      {
+        "id": "g0",
+        "category": "Góra",
+        "name": "Koszulka g0",
+        "style": "Sport",
+        "color": "biały",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g1",
+        "category": "Góra",
+        "name": "Koszula g1",
+        "style": "Romantic",
+        "color": "kremowy",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g2",
+        "category": "Góra",
+        "name": "Sweter g2",
+        "style": "Classic",
+        "color": "kremowy",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g3",
+        "category": "Góra",
+        "name": "Koszulka g3",
+        "style": "Romantic",
+        "color": "czarny",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g4",
+        "category": "Góra",
+        "name": "Koszula g4",
+        "style": "Minimalizm",
+        "color": "czarny",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g5",
+        "category": "Dół",
+        "name": "Spódnica g5",
+        "style": "Casual",
+        "color": "szary",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g6",
+        "category": "Dół",
+        "name": "Jeansy g6",
+        "style": "Minimalizm",
+        "color": "szary",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g7",
+        "category": "Dół",
+        "name": "Spodnie g7",
+        "style": "Sport",
+        "color": "beżowy",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g8",
+        "category": "Obuwie",
+        "name": "Sandały g8",
+        "style": "Romantic",
+        "color": "biały",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "LEATHER"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g9",
+        "category": "Obuwie",
+        "name": "Sneakersy g9",
+        "style": "Sport",
+        "color": "beżowy",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "LEATHER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g10",
+        "category": "Obuwie",
+        "name": "Botki g10",
+        "style": "Casual",
+        "color": "beżowy",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "LEATHER"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g11",
+        "category": "Sukienki",
+        "name": "Sukienka g11",
+        "style": "Casual",
+        "color": "kremowy",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g12",
+        "category": "Sukienki",
+        "name": "Sukienka g12",
+        "style": "Sport",
+        "color": "kremowy",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g13",
+        "category": "Sukienki",
+        "name": "Sukienka g13",
+        "style": "Sport",
+        "color": "kremowy",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g14",
+        "category": "Sukienki",
+        "name": "Sukienka g14",
+        "style": "Streetwear",
+        "color": "granatowy",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g15",
+        "category": "Okrycia wierzchnie",
+        "name": "Płaszcz g15",
+        "style": "Casual",
+        "color": "granatowy",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g16",
+        "category": "Góra",
+        "name": "Sweter g16",
+        "style": "Minimalizm",
+        "color": "granatowy",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g17",
+        "category": "Góra",
+        "name": "Koszulka g17",
+        "style": "Sport",
+        "color": "granatowy",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g18",
+        "category": "Góra",
+        "name": "Koszula g18",
+        "style": "Sport",
+        "color": "czarny",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g19",
+        "category": "Góra",
+        "name": "Sweter g19",
+        "style": "Sport",
+        "color": "beżowy",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g20",
+        "category": "Góra",
+        "name": "Koszulka g20",
+        "style": "Classic",
+        "color": "biały",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g21",
+        "category": "Góra",
+        "name": "Koszula g21",
+        "style": "Chic",
+        "color": "granatowy",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g22",
+        "category": "Góra",
+        "name": "Sweter g22",
+        "style": "Classic",
+        "color": "szary",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g23",
+        "category": "Góra",
+        "name": "Koszulka g23",
+        "style": "Classic",
+        "color": "granatowy",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g24",
+        "category": "Góra",
+        "name": "Koszula g24",
+        "style": "Minimalizm",
+        "color": "granatowy",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g25",
+        "category": "Dół",
+        "name": "Spódnica g25",
+        "style": "Minimalizm",
+        "color": "czarny",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g26",
+        "category": "Dół",
+        "name": "Jeansy g26",
+        "style": "Romantic",
+        "color": "czarny",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g27",
+        "category": "Dół",
+        "name": "Spodnie g27",
+        "style": "Chic",
+        "color": "szary",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g28",
+        "category": "Dół",
+        "name": "Spódnica g28",
+        "style": "Romantic",
+        "color": "czarny",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g29",
+        "category": "Dół",
+        "name": "Jeansy g29",
+        "style": "Minimalizm",
+        "color": "granatowy",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g30",
+        "category": "Obuwie",
+        "name": "Sandały g30",
+        "style": "Minimalizm",
+        "color": "szary",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "LEATHER"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g31",
+        "category": "Sukienki",
+        "name": "Sukienka g31",
+        "style": "Chic",
+        "color": "szary",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g32",
+        "category": "Sukienki",
+        "name": "Sukienka g32",
+        "style": "Casual",
+        "color": "szary",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g33",
+        "category": "Sukienki",
+        "name": "Sukienka g33",
+        "style": "Classic",
+        "color": "czarny",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g34",
+        "category": "Sukienki",
+        "name": "Sukienka g34",
+        "style": "Classic",
+        "color": "kremowy",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g35",
+        "category": "Sukienki",
+        "name": "Sukienka g35",
+        "style": "Romantic",
+        "color": "kremowy",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g36",
+        "category": "Sukienki",
+        "name": "Sukienka g36",
+        "style": "Minimalizm",
+        "color": "beżowy",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g37",
+        "category": "Sukienki",
+        "name": "Sukienka g37",
+        "style": "Romantic",
+        "color": "biały",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g38",
+        "category": "Sukienki",
+        "name": "Sukienka g38",
+        "style": "Sport",
+        "color": "beżowy",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g39",
+        "category": "Sukienki",
+        "name": "Sukienka g39",
+        "style": "Streetwear",
+        "color": "granatowy",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      }
+    ],
+    "100": [
+      {
+        "id": "g0",
+        "category": "Góra",
+        "name": "Koszulka g0",
+        "style": "Sport",
+        "color": "biały",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g1",
+        "category": "Góra",
+        "name": "Koszula g1",
+        "style": "Romantic",
+        "color": "kremowy",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g2",
+        "category": "Góra",
+        "name": "Sweter g2",
+        "style": "Classic",
+        "color": "kremowy",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g3",
+        "category": "Góra",
+        "name": "Koszulka g3",
+        "style": "Romantic",
+        "color": "czarny",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g4",
+        "category": "Góra",
+        "name": "Koszula g4",
+        "style": "Minimalizm",
+        "color": "czarny",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g5",
+        "category": "Dół",
+        "name": "Spódnica g5",
+        "style": "Casual",
+        "color": "szary",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g6",
+        "category": "Dół",
+        "name": "Jeansy g6",
+        "style": "Minimalizm",
+        "color": "szary",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g7",
+        "category": "Dół",
+        "name": "Spodnie g7",
+        "style": "Sport",
+        "color": "beżowy",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g8",
+        "category": "Obuwie",
+        "name": "Sandały g8",
+        "style": "Romantic",
+        "color": "biały",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "LEATHER"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g9",
+        "category": "Obuwie",
+        "name": "Sneakersy g9",
+        "style": "Sport",
+        "color": "beżowy",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "LEATHER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g10",
+        "category": "Obuwie",
+        "name": "Botki g10",
+        "style": "Casual",
+        "color": "beżowy",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "LEATHER"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g11",
+        "category": "Sukienki",
+        "name": "Sukienka g11",
+        "style": "Casual",
+        "color": "kremowy",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g12",
+        "category": "Sukienki",
+        "name": "Sukienka g12",
+        "style": "Sport",
+        "color": "kremowy",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g13",
+        "category": "Sukienki",
+        "name": "Sukienka g13",
+        "style": "Sport",
+        "color": "kremowy",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g14",
+        "category": "Sukienki",
+        "name": "Sukienka g14",
+        "style": "Streetwear",
+        "color": "granatowy",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g15",
+        "category": "Okrycia wierzchnie",
+        "name": "Płaszcz g15",
+        "style": "Casual",
+        "color": "granatowy",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g16",
+        "category": "Góra",
+        "name": "Sweter g16",
+        "style": "Minimalizm",
+        "color": "granatowy",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g17",
+        "category": "Góra",
+        "name": "Koszulka g17",
+        "style": "Sport",
+        "color": "granatowy",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g18",
+        "category": "Góra",
+        "name": "Koszula g18",
+        "style": "Sport",
+        "color": "czarny",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g19",
+        "category": "Góra",
+        "name": "Sweter g19",
+        "style": "Sport",
+        "color": "beżowy",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g20",
+        "category": "Góra",
+        "name": "Koszulka g20",
+        "style": "Classic",
+        "color": "biały",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g21",
+        "category": "Góra",
+        "name": "Koszula g21",
+        "style": "Chic",
+        "color": "granatowy",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g22",
+        "category": "Góra",
+        "name": "Sweter g22",
+        "style": "Classic",
+        "color": "szary",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g23",
+        "category": "Góra",
+        "name": "Koszulka g23",
+        "style": "Classic",
+        "color": "granatowy",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g24",
+        "category": "Góra",
+        "name": "Koszula g24",
+        "style": "Minimalizm",
+        "color": "granatowy",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g25",
+        "category": "Dół",
+        "name": "Spódnica g25",
+        "style": "Minimalizm",
+        "color": "czarny",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g26",
+        "category": "Dół",
+        "name": "Jeansy g26",
+        "style": "Romantic",
+        "color": "czarny",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g27",
+        "category": "Dół",
+        "name": "Spodnie g27",
+        "style": "Chic",
+        "color": "szary",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g28",
+        "category": "Dół",
+        "name": "Spódnica g28",
+        "style": "Romantic",
+        "color": "czarny",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g29",
+        "category": "Dół",
+        "name": "Jeansy g29",
+        "style": "Minimalizm",
+        "color": "granatowy",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g30",
+        "category": "Obuwie",
+        "name": "Sandały g30",
+        "style": "Minimalizm",
+        "color": "szary",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "LEATHER"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g31",
+        "category": "Sukienki",
+        "name": "Sukienka g31",
+        "style": "Chic",
+        "color": "szary",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g32",
+        "category": "Sukienki",
+        "name": "Sukienka g32",
+        "style": "Casual",
+        "color": "szary",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g33",
+        "category": "Sukienki",
+        "name": "Sukienka g33",
+        "style": "Classic",
+        "color": "czarny",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g34",
+        "category": "Sukienki",
+        "name": "Sukienka g34",
+        "style": "Classic",
+        "color": "kremowy",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g35",
+        "category": "Sukienki",
+        "name": "Sukienka g35",
+        "style": "Romantic",
+        "color": "kremowy",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g36",
+        "category": "Sukienki",
+        "name": "Sukienka g36",
+        "style": "Minimalizm",
+        "color": "beżowy",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g37",
+        "category": "Sukienki",
+        "name": "Sukienka g37",
+        "style": "Romantic",
+        "color": "biały",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g38",
+        "category": "Sukienki",
+        "name": "Sukienka g38",
+        "style": "Sport",
+        "color": "beżowy",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g39",
+        "category": "Sukienki",
+        "name": "Sukienka g39",
+        "style": "Streetwear",
+        "color": "granatowy",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g40",
+        "category": "Góra",
+        "name": "Sweter g40",
+        "style": "Romantic",
+        "color": "biały",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g41",
+        "category": "Góra",
+        "name": "Koszulka g41",
+        "style": "Streetwear",
+        "color": "biały",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g42",
+        "category": "Góra",
+        "name": "Koszula g42",
+        "style": "Classic",
+        "color": "czarny",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g43",
+        "category": "Góra",
+        "name": "Sweter g43",
+        "style": "Minimalizm",
+        "color": "biały",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g44",
+        "category": "Góra",
+        "name": "Koszulka g44",
+        "style": "Chic",
+        "color": "kremowy",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g45",
+        "category": "Góra",
+        "name": "Koszula g45",
+        "style": "Romantic",
+        "color": "biały",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g46",
+        "category": "Góra",
+        "name": "Sweter g46",
+        "style": "Sport",
+        "color": "beżowy",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g47",
+        "category": "Góra",
+        "name": "Koszulka g47",
+        "style": "Classic",
+        "color": "biały",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g48",
+        "category": "Góra",
+        "name": "Koszula g48",
+        "style": "Casual",
+        "color": "szary",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g49",
+        "category": "Góra",
+        "name": "Sweter g49",
+        "style": "Streetwear",
+        "color": "kremowy",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g50",
+        "category": "Góra",
+        "name": "Koszulka g50",
+        "style": "Streetwear",
+        "color": "beżowy",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g51",
+        "category": "Góra",
+        "name": "Koszula g51",
+        "style": "Minimalizm",
+        "color": "szary",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g52",
+        "category": "Góra",
+        "name": "Sweter g52",
+        "style": "Casual",
+        "color": "kremowy",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g53",
+        "category": "Góra",
+        "name": "Koszulka g53",
+        "style": "Classic",
+        "color": "szary",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g54",
+        "category": "Góra",
+        "name": "Koszula g54",
+        "style": "Casual",
+        "color": "granatowy",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g55",
+        "category": "Góra",
+        "name": "Sweter g55",
+        "style": "Casual",
+        "color": "beżowy",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g56",
+        "category": "Góra",
+        "name": "Koszulka g56",
+        "style": "Casual",
+        "color": "biały",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g57",
+        "category": "Góra",
+        "name": "Koszula g57",
+        "style": "Classic",
+        "color": "beżowy",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g58",
+        "category": "Góra",
+        "name": "Sweter g58",
+        "style": "Casual",
+        "color": "kremowy",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g59",
+        "category": "Góra",
+        "name": "Koszulka g59",
+        "style": "Minimalizm",
+        "color": "czarny",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g60",
+        "category": "Góra",
+        "name": "Koszula g60",
+        "style": "Romantic",
+        "color": "granatowy",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g61",
+        "category": "Góra",
+        "name": "Sweter g61",
+        "style": "Chic",
+        "color": "biały",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g62",
+        "category": "Góra",
+        "name": "Koszulka g62",
+        "style": "Sport",
+        "color": "kremowy",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g63",
+        "category": "Góra",
+        "name": "Koszula g63",
+        "style": "Streetwear",
+        "color": "kremowy",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g64",
+        "category": "Dół",
+        "name": "Spodnie g64",
+        "style": "Chic",
+        "color": "szary",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g65",
+        "category": "Dół",
+        "name": "Spódnica g65",
+        "style": "Romantic",
+        "color": "beżowy",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g66",
+        "category": "Dół",
+        "name": "Jeansy g66",
+        "style": "Streetwear",
+        "color": "kremowy",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g67",
+        "category": "Dół",
+        "name": "Spodnie g67",
+        "style": "Romantic",
+        "color": "granatowy",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g68",
+        "category": "Dół",
+        "name": "Spódnica g68",
+        "style": "Chic",
+        "color": "szary",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g69",
+        "category": "Dół",
+        "name": "Jeansy g69",
+        "style": "Romantic",
+        "color": "czarny",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g70",
+        "category": "Dół",
+        "name": "Spodnie g70",
+        "style": "Casual",
+        "color": "czarny",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g71",
+        "category": "Dół",
+        "name": "Spódnica g71",
+        "style": "Classic",
+        "color": "szary",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g72",
+        "category": "Dół",
+        "name": "Jeansy g72",
+        "style": "Romantic",
+        "color": "czarny",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g73",
+        "category": "Dół",
+        "name": "Spodnie g73",
+        "style": "Minimalizm",
+        "color": "czarny",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g74",
+        "category": "Obuwie",
+        "name": "Sneakersy g74",
+        "style": "Casual",
+        "color": "czarny",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "LEATHER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g75",
+        "category": "Sukienki",
+        "name": "Sukienka g75",
+        "style": "Romantic",
+        "color": "kremowy",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g76",
+        "category": "Sukienki",
+        "name": "Sukienka g76",
+        "style": "Sport",
+        "color": "szary",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g77",
+        "category": "Sukienki",
+        "name": "Sukienka g77",
+        "style": "Chic",
+        "color": "biały",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g78",
+        "category": "Sukienki",
+        "name": "Sukienka g78",
+        "style": "Chic",
+        "color": "beżowy",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g79",
+        "category": "Sukienki",
+        "name": "Sukienka g79",
+        "style": "Romantic",
+        "color": "szary",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g80",
+        "category": "Sukienki",
+        "name": "Sukienka g80",
+        "style": "Streetwear",
+        "color": "beżowy",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g81",
+        "category": "Sukienki",
+        "name": "Sukienka g81",
+        "style": "Sport",
+        "color": "szary",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g82",
+        "category": "Sukienki",
+        "name": "Sukienka g82",
+        "style": "Sport",
+        "color": "szary",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g83",
+        "category": "Sukienki",
+        "name": "Sukienka g83",
+        "style": "Romantic",
+        "color": "szary",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g84",
+        "category": "Sukienki",
+        "name": "Sukienka g84",
+        "style": "Streetwear",
+        "color": "biały",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g85",
+        "category": "Sukienki",
+        "name": "Sukienka g85",
+        "style": "Minimalizm",
+        "color": "szary",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g86",
+        "category": "Sukienki",
+        "name": "Sukienka g86",
+        "style": "Romantic",
+        "color": "kremowy",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g87",
+        "category": "Sukienki",
+        "name": "Sukienka g87",
+        "style": "Romantic",
+        "color": "szary",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g88",
+        "category": "Sukienki",
+        "name": "Sukienka g88",
+        "style": "Streetwear",
+        "color": "granatowy",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g89",
+        "category": "Sukienki",
+        "name": "Sukienka g89",
+        "style": "Chic",
+        "color": "szary",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g90",
+        "category": "Sukienki",
+        "name": "Sukienka g90",
+        "style": "Classic",
+        "color": "biały",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g91",
+        "category": "Sukienki",
+        "name": "Sukienka g91",
+        "style": "Minimalizm",
+        "color": "biały",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g92",
+        "category": "Sukienki",
+        "name": "Sukienka g92",
+        "style": "Streetwear",
+        "color": "czarny",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g93",
+        "category": "Sukienki",
+        "name": "Sukienka g93",
+        "style": "Chic",
+        "color": "beżowy",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g94",
+        "category": "Sukienki",
+        "name": "Sukienka g94",
+        "style": "Romantic",
+        "color": "granatowy",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g95",
+        "category": "Sukienki",
+        "name": "Sukienka g95",
+        "style": "Sport",
+        "color": "beżowy",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g96",
+        "category": "Sukienki",
+        "name": "Sukienka g96",
+        "style": "Classic",
+        "color": "biały",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g97",
+        "category": "Sukienki",
+        "name": "Sukienka g97",
+        "style": "Streetwear",
+        "color": "czarny",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g98",
+        "category": "Sukienki",
+        "name": "Sukienka g98",
+        "style": "Sport",
+        "color": "szary",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g99",
+        "category": "Sukienki",
+        "name": "Sukienka g99",
+        "style": "Romantic",
+        "color": "kremowy",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      }
+    ],
+    "summer": [
+      {
+        "id": "g0",
+        "category": "Góra",
+        "name": "Koszulka g0",
+        "style": "Sport",
+        "color": "biały",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g1",
+        "category": "Góra",
+        "name": "Koszula g1",
+        "style": "Romantic",
+        "color": "kremowy",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g2",
+        "category": "Góra",
+        "name": "Sweter g2",
+        "style": "Classic",
+        "color": "kremowy",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g3",
+        "category": "Góra",
+        "name": "Koszulka g3",
+        "style": "Romantic",
+        "color": "czarny",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g4",
+        "category": "Góra",
+        "name": "Koszula g4",
+        "style": "Minimalizm",
+        "color": "czarny",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g5",
+        "category": "Dół",
+        "name": "Spódnica g5",
+        "style": "Casual",
+        "color": "szary",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g6",
+        "category": "Dół",
+        "name": "Jeansy g6",
+        "style": "Minimalizm",
+        "color": "szary",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g7",
+        "category": "Dół",
+        "name": "Spodnie g7",
+        "style": "Sport",
+        "color": "beżowy",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g8",
+        "category": "Obuwie",
+        "name": "Sandały g8",
+        "style": "Romantic",
+        "color": "biały",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g9",
+        "category": "Obuwie",
+        "name": "Sneakersy g9",
+        "style": "Sport",
+        "color": "beżowy",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g10",
+        "category": "Obuwie",
+        "name": "Botki g10",
+        "style": "Casual",
+        "color": "beżowy",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g11",
+        "category": "Sukienki",
+        "name": "Sukienka g11",
+        "style": "Casual",
+        "color": "kremowy",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g12",
+        "category": "Sukienki",
+        "name": "Sukienka g12",
+        "style": "Sport",
+        "color": "kremowy",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g13",
+        "category": "Sukienki",
+        "name": "Sukienka g13",
+        "style": "Sport",
+        "color": "kremowy",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g14",
+        "category": "Sukienki",
+        "name": "Sukienka g14",
+        "style": "Streetwear",
+        "color": "granatowy",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g15",
+        "category": "Okrycia wierzchnie",
+        "name": "Płaszcz g15",
+        "style": "Casual",
+        "color": "granatowy",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      }
+    ],
+    "noShoes": [
+      {
+        "id": "g0",
+        "category": "Góra",
+        "name": "Koszulka g0",
+        "style": "Sport",
+        "color": "biały",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g1",
+        "category": "Góra",
+        "name": "Koszula g1",
+        "style": "Romantic",
+        "color": "kremowy",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g2",
+        "category": "Góra",
+        "name": "Sweter g2",
+        "style": "Classic",
+        "color": "kremowy",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g3",
+        "category": "Góra",
+        "name": "Koszulka g3",
+        "style": "Romantic",
+        "color": "czarny",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g4",
+        "category": "Góra",
+        "name": "Koszula g4",
+        "style": "Minimalizm",
+        "color": "czarny",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g5",
+        "category": "Dół",
+        "name": "Spódnica g5",
+        "style": "Casual",
+        "color": "szary",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g6",
+        "category": "Dół",
+        "name": "Jeansy g6",
+        "style": "Minimalizm",
+        "color": "szary",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g7",
+        "category": "Dół",
+        "name": "Spodnie g7",
+        "style": "Sport",
+        "color": "beżowy",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g11",
+        "category": "Sukienki",
+        "name": "Sukienka g11",
+        "style": "Casual",
+        "color": "kremowy",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g12",
+        "category": "Sukienki",
+        "name": "Sukienka g12",
+        "style": "Sport",
+        "color": "kremowy",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g13",
+        "category": "Sukienki",
+        "name": "Sukienka g13",
+        "style": "Sport",
+        "color": "kremowy",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g14",
+        "category": "Sukienki",
+        "name": "Sukienka g14",
+        "style": "Streetwear",
+        "color": "granatowy",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g15",
+        "category": "Okrycia wierzchnie",
+        "name": "Płaszcz g15",
+        "style": "Casual",
+        "color": "granatowy",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      }
+    ],
+    "noBase": [
+      {
+        "id": "g5",
+        "category": "Dół",
+        "name": "Spódnica g5",
+        "style": "Casual",
+        "color": "szary",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g6",
+        "category": "Dół",
+        "name": "Jeansy g6",
+        "style": "Minimalizm",
+        "color": "szary",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g7",
+        "category": "Dół",
+        "name": "Spodnie g7",
+        "style": "Sport",
+        "color": "beżowy",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g8",
+        "category": "Obuwie",
+        "name": "Sandały g8",
+        "style": "Romantic",
+        "color": "biały",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "LEATHER"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g9",
+        "category": "Obuwie",
+        "name": "Sneakersy g9",
+        "style": "Sport",
+        "color": "beżowy",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "LEATHER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g10",
+        "category": "Obuwie",
+        "name": "Botki g10",
+        "style": "Casual",
+        "color": "beżowy",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "LEATHER"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g15",
+        "category": "Okrycia wierzchnie",
+        "name": "Płaszcz g15",
+        "style": "Casual",
+        "color": "granatowy",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g25",
+        "category": "Dół",
+        "name": "Spódnica g25",
+        "style": "Minimalizm",
+        "color": "czarny",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g26",
+        "category": "Dół",
+        "name": "Jeansy g26",
+        "style": "Romantic",
+        "color": "czarny",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g27",
+        "category": "Dół",
+        "name": "Spodnie g27",
+        "style": "Chic",
+        "color": "szary",
+        "warmthLevel": 5,
+        "seasons": [
+          "WINTER"
+        ],
+        "materials": [
+          "WOOL"
+        ],
+        "waterResistance": "WATERPROOF"
+      },
+      {
+        "id": "g28",
+        "category": "Dół",
+        "name": "Spódnica g28",
+        "style": "Romantic",
+        "color": "czarny",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "COTTON"
+        ],
+        "waterResistance": "NONE"
+      },
+      {
+        "id": "g29",
+        "category": "Dół",
+        "name": "Jeansy g29",
+        "style": "Minimalizm",
+        "color": "granatowy",
+        "warmthLevel": 3,
+        "seasons": [
+          "ALL_SEASON"
+        ],
+        "materials": [
+          "POLYESTER"
+        ],
+        "waterResistance": "WATER_REPELLENT"
+      },
+      {
+        "id": "g30",
+        "category": "Obuwie",
+        "name": "Sandały g30",
+        "style": "Minimalizm",
+        "color": "szary",
+        "warmthLevel": 1,
+        "seasons": [
+          "SUMMER"
+        ],
+        "materials": [
+          "LEATHER"
+        ],
+        "waterResistance": "NONE"
+      }
+    ]
+  },
+  "weather": {
+    "mild": {
+      "conditions": [
+        "Clear"
+      ],
+      "temperatureC": 18,
+      "apparentTemperatureC": 18,
+      "temperatureMinC": null,
+      "temperatureMaxC": null,
+      "apparentTemperatureMinC": null,
+      "apparentTemperatureMaxC": null,
+      "precipitationMm": 0,
+      "rainMm": 0,
+      "snowfallCm": 0,
+      "windSpeedKmh": 8
+    },
+    "heat": {
+      "conditions": [
+        "Hot"
+      ],
+      "temperatureC": 39,
+      "apparentTemperatureC": 43,
+      "temperatureMinC": null,
+      "temperatureMaxC": null,
+      "apparentTemperatureMinC": null,
+      "apparentTemperatureMaxC": null,
+      "precipitationMm": 0,
+      "rainMm": 0,
+      "snowfallCm": 0,
+      "windSpeedKmh": 10
+    },
+    "cold": {
+      "conditions": [
+        "Cold"
+      ],
+      "temperatureC": 2,
+      "apparentTemperatureC": -3,
+      "temperatureMinC": null,
+      "temperatureMaxC": null,
+      "apparentTemperatureMinC": null,
+      "apparentTemperatureMaxC": null,
+      "precipitationMm": 0,
+      "rainMm": 0,
+      "snowfallCm": 0,
+      "windSpeedKmh": 20
+    },
+    "rain": {
+      "conditions": [
+        "Rain",
+        "Cold"
+      ],
+      "temperatureC": 12,
+      "apparentTemperatureC": 9,
+      "temperatureMinC": null,
+      "temperatureMaxC": null,
+      "apparentTemperatureMinC": null,
+      "apparentTemperatureMaxC": null,
+      "precipitationMm": 18,
+      "rainMm": 18,
+      "snowfallCm": 0,
+      "windSpeedKmh": 25
+    },
+    "snow": {
+      "conditions": [
+        "Snow",
+        "Cold",
+        "Windy"
+      ],
+      "temperatureC": -4,
+      "apparentTemperatureC": -9,
+      "temperatureMinC": null,
+      "temperatureMaxC": null,
+      "apparentTemperatureMinC": null,
+      "apparentTemperatureMaxC": null,
+      "precipitationMm": 8,
+      "rainMm": 0,
+      "snowfallCm": 6,
+      "windSpeedKmh": 35
+    },
+    "wind": {
+      "conditions": [
+        "Cold",
+        "Windy"
+      ],
+      "temperatureC": 13,
+      "apparentTemperatureC": 9,
+      "temperatureMinC": null,
+      "temperatureMaxC": null,
+      "apparentTemperatureMinC": null,
+      "apparentTemperatureMaxC": null,
+      "precipitationMm": 0,
+      "rainMm": 0,
+      "snowfallCm": 0,
+      "windSpeedKmh": 45
+    }
+  },
+  "occasions": {
+    "work": [
+      "Praca",
+      null
+    ],
+    "date": [
+      "Randka",
+      null
+    ],
+    "casual": [
+      "Casual",
+      null
+    ],
+    "formal": [
+      "Praca",
+      {
+        "occasion": "Praca",
+        "formality": "Formal"
+      }
+    ]
+  }
+}
