@@ -1,8 +1,7 @@
 const { prisma } = require("../config/prisma");
-const { generateBestOutfits } = require("../outfitEngine");
+const { reliableOutfits } = require("../services/suitabilityService");
 const {
   getCalendarWeatherMap,
-  createWeatherContext,
   geocodeCity,
 } = require("../services/weatherService");
 const {
@@ -62,8 +61,6 @@ const getEvents = async (req, res, next) => {
       }),
     );
 
-    const neutralWeatherContext = createWeatherContext({});
-
     const eventsWithOutfits = events.map((event) => {
       const location = resolveEventWeatherLocation(event, user);
 
@@ -79,19 +76,18 @@ const getEvents = async (req, res, next) => {
         ? weatherMapsByLocation.get(createLocationKey(location))?.[date]
         : null;
 
-      const appliedWeather = weatherContext || neutralWeatherContext;
-
-      const outfits = generateBestOutfits(
+      const { pool, suitability } = reliableOutfits(
         clothes,
         user,
         event,
         event.occasion,
-        appliedWeather,
+        weatherContext,
       );
 
       return {
         ...event,
-        aiProposedOutfit: outfits[0]?.outfit || [],
+        aiProposedOutfit: pool[0]?.outfit || [],
+        suitability,
         weatherContext: weatherContext || null,
         weatherLocation: location,
       };

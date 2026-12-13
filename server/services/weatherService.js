@@ -82,6 +82,9 @@ const createWeatherContext = ({
 
   return {
     conditions,
+    ...(normalizedTemperature === null && normalizedApparentTemperature === null
+      ? { forecastUnavailable: true }
+      : {}),
     temperatureC: normalizedTemperature,
     apparentTemperatureC: normalizedApparentTemperature,
     temperatureMinC: normalizedTemperatureMin,

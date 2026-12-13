@@ -136,9 +136,7 @@ const analyze = async (req, res, next) => {
       {
         requestId: req.requestId,
         provider: "fitte-engine",
-        status: fitteResult.recommendationAvailability
-          ? fitteResult.recommendationAvailability.status
-          : "fallback",
+        status: fitteResult.suitability.status,
         algorithmVersion: fitteResult.algorithmVersion,
         durationMs: fitteTime,
       },
@@ -156,6 +154,7 @@ const analyze = async (req, res, next) => {
       clothes,
       fitteResult.fitteItems,
       metrics,
+      { weather: weatherContext, fitte: fitteResult.suitability },
     );
     const record = await prisma.$transaction(async (tx) => {
       const analysis = await tx.analysis.create({
